@@ -1,7 +1,7 @@
-1; % OBRIGATÓRIO: indica ao Octave que este arquivo é um script com funções
+1; % OBRIGATORIO: indica ao Octave que este arquivo eh um script com funcoes
 % =====================================================================
 % Projeto 2 -- Bit & Kelvin Engenharia de Sensores -> AgroSense IoT
-% Calibração de termistor NTC (10 kOhm, B = 3977 K)
+% Calibracaoo de termistor NTC (10 kOhm, B = 3977 K)
 % Integrantes: ...
 % Versão do Octave: (rode 'version')   Dados: gerados por gerar_dados_bancada.m
 % Como rodar: coloque este arquivo e gerar_dados_bancada.m na mesma pasta
@@ -82,7 +82,7 @@ function imprime_tabela(hist, titulo)
 end
 
 function c = dif_divididas(x, y)
-  % coeficientes do polinômio interpolador de Newton (diferenças divididas)
+  % coeficientes do polinomio interpolador de Newton (diferenças divididas)
   x = x(:); y = y(:); n = numel(x);
   c = y;
   for j = 2:n
@@ -93,7 +93,7 @@ function c = dif_divididas(x, y)
 end
 
 function p = avalia_newton(c, xn, t)
-  % avaliação do polinômio de Newton por Horner generalizado
+  % avaliação do polinomio de Newton por Horner generalizado
   n = numel(c);
   p = c(n) * ones(size(t));
   for k = n-1:-1:1
@@ -108,7 +108,7 @@ function faixas(err, tref, nome)
   printf('%s\n', nome);
   for j = 1:4
     e = err(masc{j});
-    printf('  %-12s erro máx = %7.3f °C   RMSE = %7.3f °C\n', rotulos{j}, max(abs(e)), sqrt(mean(e.^2)));
+    printf('  %-12s erro max = %7.3f °C   RMSE = %7.3f °C\n', rotulos{j}, max(abs(e)), sqrt(mean(e.^2)));
   end
 end
 
@@ -124,7 +124,7 @@ function Nadc = adc_de(tc, c, cb, R25, Rs, tol, maxit)
   Nadc = round(1023*R/(R + Rs));
 end
 
-% ============================ PROGRAMA PRINCIPAL ============================
+% ============================ PROGRAMA PRINCIPAL (main) ============================
 close all; clc;
 tol = 1e-8; maxit = 100;             % regra R2
 R25 = 10000; Rs = 10000;             % ohms
@@ -177,7 +177,7 @@ print('-dpng', 'figuras/t1b_R_vs_t.png');
 %colocar no relatorio Quantas ordens de grandeza R varia de −40 °C a 125 °C
 
 % (c) grafico 1/T x ln R
-figure; plot(L, 1./T, 'o'); grid on;
+figure; plot(L, 1./T, '.'); grid on;
 xlabel('ln(R)  (ln(Ohm)');
 ylabel('1/T  (1/K)');
 title('Tarefa 1(c): 1/T × ln R');
@@ -225,7 +225,7 @@ printf('beta = %.4g K (nominal 3977 K),  T25 implícito = %.4g °C\n', 1/resMMQ(
 
 erroMMQ = 1./(resMMQ(1) + resMMQ(2)*xbeta) - 273.15 - tref; %calcula c1 + c2x e inverte, transformando em celsius e calcula o erro (dif das temp)
 
-figure; plot(tref, erroMMQ, 'o-');
+figure; plot(tref, erroMMQ, '.-');
 grid on;
 xlabel('Temperatura de referência [°C]');
 ylabel('Erro (modelo − referência) [°C]');
@@ -262,7 +262,7 @@ faixas(erroBeta, tref, 'Beta (2 coef.):');
 faixas(erroSH, tref, 'Steinhart-Hart (3 coef.):');
 faixas(erroPol, tref, 'Polinômio em L (4 coef.):');
 
-figure; plot(tref, erroBeta, 'o-', tref, erroSH, 's-', tref, erroPol, 'd-'); grid on;
+figure; plot(tref, erroBeta, '.-', tref, erroSH, '.-', tref, erroPol, '.-'); grid on;
 xlabel('Temperatura [°C]');
 ylabel('Erro [°C]');
 legend('beta', 'Steinhart-Hart', 'polinômio em L', 'location', 'best');
@@ -320,7 +320,7 @@ Lf = linspace(Lmin - 0.1*dL, Lmax + 0.1*dL, 500)';
 Tf_int = avalia_newton(ck, L(idx), Lf);
 Tf_sh  = 1./(resSH(1) + resSH(2)*Lf + resSH(3)*Lf.^3) - 273.15;
 figure;
-plot(L, tref, 'ko', L(idx), tref(idx), 'r*', Lf, Tf_int, 'r-', Lf, Tf_sh, 'b--');
+plot(L, tref, 'ko', L(idx), tref(idx), 'r*', Lf, Tf_int, '.-', Lf, Tf_sh, '.--');
 grid on; ylim([-60 140]);
 xlabel('L = ln(R)  [ln(\Omega)]'); ylabel('Temperatura [°C]');
 legend('dados (34)', '12 pontos do interpolador', 'interpolador grau 11', ...
@@ -354,7 +354,7 @@ for q = 1:numel(nset)
   erro_n(q) = max(abs(1./(matrizSH(tst,:)*cq) - 273.15 - tref(tst)));
   printf('A2.2 -- n = %2d pontos: erro máx nos pontos de teste = %.3f °C\n', k, erro_n(q));
 end
-figure; plot(nset, erro_n, 'o-'); grid on;
+figure; plot(nset, erro_n, '.-'); grid on;
 xlabel('Número de pontos de calibração n'); ylabel('Erro máximo nos pontos de teste [°C]');
 title('A2.2: erro máximo × n');
 print('-dpng', 'figuras/a22_erro_vs_n.png');
@@ -367,10 +367,10 @@ printf('A2.3 -- erro máx: beta %.3f °C | Steinhart-Hart %.3f °C | completo %.
        max(abs(erroBeta)), max(abs(erroSH)), max(abs(err_f)));
 printf('  coeficientes do modelo completo: %.4g  %.4g  %.4g  %.4g\n', cf(1), cf(2), cf(3), cf(4));
 figure;
-subplot(3,1,1); plot(tref, erroBeta, 'o-'); grid on; ylabel('beta [°C]');
+subplot(3,1,1); plot(tref, erroBeta, '.-'); grid on; ylabel('beta [°C]');
 title('A2.3: resíduos (erro) dos três modelos');
-subplot(3,1,2); plot(tref, erroSH, 's-'); grid on; ylabel('Steinhart-Hart [°C]');
-subplot(3,1,3); plot(tref, err_f, 'd-'); grid on;
+subplot(3,1,2); plot(tref, erroSH, '.-'); grid on; ylabel('Steinhart-Hart [°C]');
+subplot(3,1,3); plot(tref, err_f, '.-'); grid on;
 ylabel('completo [°C]'); xlabel('Temperatura de referência [°C]');
 print('-dpng', 'figuras/a23_residuos.png');
 
