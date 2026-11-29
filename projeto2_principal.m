@@ -9,11 +9,6 @@
 
 % -------------------- FUNÇÕES AUXILIARES --------------------
 
-function r2 = coef_R2(y, yhat)
-  % coeficiente de determinação (na escala de y!)
-  r2 = 1 - sum((y - yhat).^2) / sum((y - mean(y)).^2);
-end
-
 function e = rmse(y, yhat)
   e = sqrt(mean((y - yhat).^2));
 end
@@ -304,18 +299,6 @@ L_s   = single(L);
 T_s   = 1 ./ (csh_s(1) + csh_s(2)*L_s + csh_s(3)*L_s.^3);
 printf('=== Tarefa 6: Precisão simples (32 bits) ===\n');
 printf('Diferença máxima float32 vs float64: %.1e K\n\n', max(abs(double(T_s) - (Tm_sh + 273.15))));
-
-% Aprofundamento A2.1 -- MMQ ponderado (w = T^4)
-printf('=== A2.1: MMQ Ponderado (w = T^4) ===\n');
-w    = (Tk.^4) / max(Tk.^4);
-W    = diag(w);
-cw   = (Ash' * W * Ash) \ (Ash' * W * yinv);
-Tm_w = 1 ./ (Ash * cw) - 273.15;
-e_w  = Tm_w - tref;
-printf('Coeficientes: c1 = %.4g, c2 = %.4g, c3 = %.4g\n', cw(1), cw(2), cw(3));
-printf('Erro max = %.2f °C | RMSE total = %.3f °C (sub-faixas: %.3f, %.3f, %.3f °C)\n\n', ...
-       max(abs(e_w)), rmse(tref, Tm_w), ...
-       rmse(tref(r1), Tm_w(r1)), rmse(tref(r2), Tm_w(r2)), rmse(tref(r3), Tm_w(r3)));
 
 % Aprofundamento A2.2 -- número de pontos de calibração
 printf('=== A2.2: Número de pontos de calibração ===\n');
